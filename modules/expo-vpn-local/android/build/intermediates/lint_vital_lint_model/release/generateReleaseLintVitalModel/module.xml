@@ -1,0 +1,19 @@
+<lint-module
+    format="1"
+    dir="/home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android"
+    name=":expo-vpn-local"
+    type="LIBRARY"
+    maven="expo.modules.vpnlocal:expo-vpn-local:1.0.0"
+    agpVersion="8.12.0"
+    buildFolder="build"
+    bootClassPath="/home/omarfaruk/Android/Sdk/platforms/android-36/android.jar:/home/omarfaruk/Android/Sdk/build-tools/35.0.0/core-lambda-stubs.jar"
+    javaSourceLevel="17"
+    compileTarget="android-36"
+    neverShrinking="true">
+  <lintOptions
+      abortOnError="true"
+      absolutePaths="true"
+      checkReleaseBuilds="true"
+      explainIssues="true"/>
+  <variant name="release"/>
+</lint-module>

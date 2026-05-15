@@ -1,0 +1,62 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<!--
+3  Android Manifest for the expo-vpn-local module.
+4
+5  Declares the VpnLocalService as a VpnService so the Android system
+6  can manage its lifecycle and present the VPN permission dialog.
+7-->
+8<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+9    package="expo.modules.vpnlocal" >
+10
+11    <uses-sdk android:minSdkVersion="24" />
+12
+13    <application>
+13-->/home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:10:5-37:19
+14
+15        <!--
+16          VPN Service declaration.
+17          The intent-filter with android.net.VpnService is required for
+18          Android to recognise this as a VPN service and to show the
+19          system confirmation dialog when the app requests VPN permission.
+20        -->
+21        <service
+21-->/home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:17:9-25:19
+22            android:name="expo.modules.vpnlocal.VpnLocalService"
+22-->/home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:18:13-44
+23            android:exported="false"
+23-->/home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:19:13-37
+24            android:foregroundServiceType="specialUse"
+24-->/home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:20:13-55
+25            android:permission="android.permission.BIND_VPN_SERVICE" >
+25-->/home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:21:13-69
+26            <intent-filter>
+26-->/home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:22:13-24:29
+27                <action android:name="android.net.VpnService" />
+27-->/home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:23:17-65
+27-->/home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:23:25-62
+28            </intent-filter>
+29        </service>
+30
+31        <receiver
+31-->/home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:27:9-36:20
+32            android:name="expo.modules.vpnlocal.VpnWidget"
+32-->/home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:28:13-38
+33            android:exported="false" >
+33-->/home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:29:13-37
+34            <intent-filter>
+34-->/home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:30:13-32:29
+35                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+35-->/home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:31:17-84
+35-->/home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:31:25-81
+36            </intent-filter>
+37
+38            <meta-data
+38-->/home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:33:13-35:59
+39                android:name="android.appwidget.provider"
+39-->/home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:34:17-58
+40                android:resource="@xml/vpn_widget_info" />
+40-->/home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:35:17-56
+41        </receiver>
+42    </application>
+43
+44</manifest>

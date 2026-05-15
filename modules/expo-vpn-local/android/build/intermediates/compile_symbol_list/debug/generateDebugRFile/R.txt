@@ -1,0 +1,7 @@
+int drawable widget_background 0x0
+int id widget_shield_icon 0x0
+int id widget_stats_text 0x0
+int id widget_status_text 0x0
+int id widget_toggle_button 0x0
+int layout vpn_widget 0x0
+int xml vpn_widget_info 0x0

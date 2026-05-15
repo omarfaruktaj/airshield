@@ -1,0 +1,30 @@
+# AirShield Add Custom Rule Flow
+# Tests: Add custom domain → Verify in list
+
+appId: com.airshield.app
+---
+- launchApp
+
+# Navigate to Blocklists tab
+- tapOn: "Blocklists"
+
+# Switch to Custom Rules tab
+- tapOn: "Custom Rules"
+
+# Enter a custom domain
+- tapOn: "Add domain"
+- inputText: "custom-blocked.example.com"
+
+# Select block type (should be default)
+- tapOn: "Block"
+
+# Add the rule
+- tapOn: "Add"
+
+# Verify the domain appears in the list
+- assertVisible: "custom-blocked.example.com"
+
+# Verify it shows as a block rule
+- assertVisible:
+    text: "Block"
+    near: "custom-blocked.example.com"

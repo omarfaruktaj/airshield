@@ -1,0 +1,105 @@
+/**
+ * Build configuration for the expo-vpn-local Android module.
+ *
+ * This Gradle script configures the compilation of the Kotlin-based
+ * VPN service, DNS proxy, and Expo module bridge.
+ */
+apply plugin: 'com.android.library'
+apply plugin: 'kotlin-android'
+apply plugin: 'maven-publish'
+
+// Read the module version from package.json if available.
+def packageJson = new groovy.json.JsonSlurper().parseText(
+    file('@/package.json').exists()
+        ? file('@/package.json').text
+        : '{"version": "1.0.0"}'
+)
+
+group = 'expo.modules.vpnlocal'
+version = packageJson.version ?: '1.0.0'
+
+android {
+    namespace 'expo.modules.vpnlocal'
+
+    compileSdkVersion safeExtGet('compileSdkVersion', 35)
+
+    defaultConfig {
+        minSdkVersion safeExtGet('minSdkVersion', 24)
+        targetSdkVersion safeExtGet('targetSdkVersion', 35)
+        versionCode 1
+        versionName version
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    publishing {
+        singleVariant('release') {
+            withSourcesJar()
+        }
+    }
+}
+
+dependencies {
+    // Expo Modules Core — provides the Module base class and bridge utilities.
+    implementation project(':expo-modules-core')
+
+    // Kotlin standard library.
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:${getKotlinVersion()}"
+
+    // AndroidX annotations.
+    implementation 'androidx.annotation:annotation:1.7.1'
+}
+
+publishing {
+    publications {
+        release(MavenPublication) {
+            groupId = group
+            artifactId = 'expo-vpn-local'
+            version = version
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Helper functions
+// ---------------------------------------------------------------------------
+
+/**
+ * Safely read an extension property from the root project.
+ * Falls back to [defaultValue] if the property is not defined.
+ */
+def safeExtGet(prop, defaultValue) {
+    rootProject.ext.has(prop) ? rootProject.ext.get(prop) : defaultValue
+}
+
+/**
+ * Get the Kotlin version from the root project, or fall back to 1.9.22.
+ */
+def getKotlinVersion() {
+    def version = safeExtGet('kotlinVersion', null)
+    if (version == null) {
+        // Try reading from the root build.gradle.
+        def rootBuild = rootProject.file('build.gradle')
+        if (rootBuild.exists()) {
+            def content = rootBuild.text
+            def match = content =~ /kotlin_version\s*=\s*['"]([^'"]+)['"]/
+            if (match.find()) {
+                version = match.group(1)
+            }
+        }
+    }
+    return version ?: '1.9.22'
+}

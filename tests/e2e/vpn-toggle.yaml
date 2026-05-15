@@ -1,0 +1,51 @@
+# AirShield VPN Toggle Flow
+# Tests: Toggle VPN on → Verify active state → Toggle off
+
+appId: com.airshield.app
+---
+- launchApp
+
+# Ensure we're on dashboard (skip onboarding if needed)
+- runFlow:
+    when:
+      visible: "Get Started"
+    commands:
+      # Complete onboarding quickly
+      - tapOn: "Get Started"
+      - tapOn: "Next"
+      - tapOn: "Next"
+      - tapOn: "Next"
+      - tapOn: "Next"
+
+# Dashboard: VPN should be off
+- assertVisible: "Start Protection"
+
+# Toggle VPN on
+- tapOn: "Start Protection"
+
+# System VPN permission dialog may appear
+- runFlow:
+    when:
+      platform: android
+      visible: "Connection request"
+    commands:
+      - tapOn: "OK"
+
+# Wait for VPN to connect
+- extendedWaitUntil:
+    visible: "Protected"
+    timeout: 10000
+
+# Verify VPN is active
+- assertVisible: "Protected"
+
+# Toggle VPN off
+- tapOn: "Protected"
+
+# Wait for VPN to disconnect
+- extendedWaitUntil:
+    visible: "Start Protection"
+    timeout: 10000
+
+# Verify VPN is off
+- assertVisible: "Start Protection"

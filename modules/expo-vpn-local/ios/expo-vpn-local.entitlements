@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Entitlements for the expo-vpn-local iOS Network Extension target.
+
+  These entitlements are required for the PacketTunnelProvider to:
+  - Create and manage a VPN tunnel
+  - Intercept and filter network traffic
+  - Communicate with the host app
+
+  IMPORTANT: These entitlements must be enabled in the Apple Developer
+  portal and included in the app's provisioning profile.
+-->
+<plist version="1.0">
+<dict>
+    <!--
+      Network Extension entitlement.
+      Allows the app to use the NetworkExtension framework to create
+      a packet tunnel provider.
+      
+      The value must match the NEPacketTunnelProvider class name.
+    -->
+    <key>com.apple.developer.networking.networkextension</key>
+    <array>
+        <string>packet-tunnel-provider</string>
+    </array>
+
+    <!--
+      Personal VPN entitlement.
+      Required for apps that create VPN configurations visible in
+      iOS Settings → VPN.
+    -->
+    <key>com.apple.developer.networking.vpn.api</key>
+    <array>
+        <string>allow-vpn</string>
+    </array>
+
+    <!--
+      App Group entitlement.
+      Used for shared data between the host app and the Network Extension.
+      Replace with your actual app group identifier.
+    -->
+    <key>com.apple.security.application-groups</key>
+    <array>
+        <string>group.$(APP_IDENTIFIER)</string>
+    </array>
+
+    <!--
+      Keychain access group.
+      Allows the extension to share keychain items with the host app.
+    -->
+    <key>keychain-access-groups</key>
+    <array>
+        <string>$(AppIdentifierPrefix)$(APP_IDENTIFIER)</string>
+    </array>
+</dict>
+</plist>

@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "expo.modules.vpnlocal.expo-vpn-local-release-30:/xml/vpn_widget_info.xml",
+        "source": "expo.modules.vpnlocal.expo-vpn-local-main-31:/xml/vpn_widget_info.xml"
+    },
+    {
+        "merged": "/home/omarfaruk/.gradle/daemon/9.0.0/expo.modules.vpnlocal.expo-vpn-local-release-30:/xml/rn_dev_preferences.xml",
+        "source": "/home/omarfaruk/.gradle/daemon/9.0.0/expo.modules.vpnlocal.expo-vpn-local-react-android-0.83.6-release-18:/xml/rn_dev_preferences.xml"
+    }
+]

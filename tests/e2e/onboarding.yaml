@@ -1,0 +1,41 @@
+# AirShield Onboarding Flow
+# Tests: App launch → Complete onboarding → Dashboard visible
+
+appId: com.airshield.app
+---
+- launchApp:
+    clearState: true
+
+# Wait for app to load
+- assertVisible: "AirShield"
+
+# Step 1: Welcome screen
+- assertVisible: "Get Started"
+- tapOn: "Get Started"
+
+# Step 2: Why VPN explanation
+- assertVisible: "Next"
+- tapOn: "Next"
+
+# Step 3: VPN Permission guide
+- assertVisible: "Next"
+- tapOn: "Next"
+
+# Step 4: Choose blocklists
+- assertVisible: "EasyList"
+- tapOn:
+    text: "EasyList"
+    index: 0
+
+- assertVisible: "StevenBlack"
+- tapOn:
+    text: "StevenBlack"
+    index: 0
+
+- tapOn: "Next"
+
+# Step 5: Complete onboarding
+- assertVisible: "Start Protection"
+
+# Dashboard should now be visible
+- assertVisible: "Start Protection"

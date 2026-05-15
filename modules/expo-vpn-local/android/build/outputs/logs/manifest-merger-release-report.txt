@@ -1,0 +1,52 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:8:1-39:12
+INJECTED from /home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:8:1-39:12
+	package
+		INJECTED from /home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml
+	xmlns:android
+		ADDED from /home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:8:11-69
+application
+ADDED from /home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:10:5-37:19
+service#expo.modules.vpnlocal.VpnLocalService
+ADDED from /home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:17:9-25:19
+	android:exported
+		ADDED from /home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:19:13-37
+	android:permission
+		ADDED from /home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:21:13-69
+	android:foregroundServiceType
+		ADDED from /home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:20:13-55
+	android:name
+		ADDED from /home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:18:13-44
+intent-filter#action:name:android.net.VpnService
+ADDED from /home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:22:13-24:29
+action#android.net.VpnService
+ADDED from /home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:23:17-65
+	android:name
+		ADDED from /home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:23:25-62
+receiver#expo.modules.vpnlocal.VpnWidget
+ADDED from /home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:27:9-36:20
+	android:exported
+		ADDED from /home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:29:13-37
+	android:name
+		ADDED from /home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:28:13-38
+intent-filter#action:name:android.appwidget.action.APPWIDGET_UPDATE
+ADDED from /home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:30:13-32:29
+action#android.appwidget.action.APPWIDGET_UPDATE
+ADDED from /home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:31:17-84
+	android:name
+		ADDED from /home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:31:25-81
+meta-data#android.appwidget.provider
+ADDED from /home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:33:13-35:59
+	android:resource
+		ADDED from /home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:35:17-56
+	android:name
+		ADDED from /home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml:34:17-58
+uses-sdk
+INJECTED from /home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml
+INJECTED from /home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml
+	android:targetSdkVersion
+		INJECTED from /home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from /home/omarfaruk/projects/playground/AirShield-v3/modules/expo-vpn-local/android/src/main/AndroidManifest.xml

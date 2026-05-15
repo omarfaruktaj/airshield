@@ -1,0 +1,10 @@
+/**
+ * Global CSS file for NativeWind.
+ *
+ * This file is referenced by metro.config.js and enables
+ * NativeWind/Tailwind CSS classes throughout the app.
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

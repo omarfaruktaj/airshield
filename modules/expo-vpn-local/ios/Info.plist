@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Info.plist for the expo-vpn-local iOS Network Extension.
+
+  This plist configures the PacketTunnelProvider extension target with
+  the required network extension entitlements and settings.
+-->
+<plist version="1.0">
+<dict>
+    <!-- Bundle display name shown in iOS Settings → VPN. -->
+    <key>CFBundleDisplayName</key>
+    <string>AirShield VPN</string>
+
+    <!-- Bundle identifier — must be unique and match the Xcode target. -->
+    <key>CFBundleIdentifier</key>
+    <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+
+    <!-- Bundle version. -->
+    <key>CFBundleVersion</key>
+    <string>$(CURRENT_PROJECT_VERSION)</string>
+
+    <!-- Short version string. -->
+    <key>CFBundleShortVersionString</key>
+    <string>$(MARKETING_VERSION)</string>
+
+    <!--
+      Network Extension type declaration.
+      This tells iOS that this target is a packet tunnel provider.
+    -->
+    <key>NetworkExtension</key>
+    <dict>
+        <key>NEPacket tunnel provider</key>
+        <true/>
+    </dict>
+
+    <!--
+      Required background modes for the Network Extension.
+      The "network-authentication" mode allows the extension to
+      operate in the background.
+    -->
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>network-authentication</string>
+    </array>
+</dict>
+</plist>

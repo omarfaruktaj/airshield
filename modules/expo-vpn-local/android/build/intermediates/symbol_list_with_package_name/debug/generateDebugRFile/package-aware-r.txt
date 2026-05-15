@@ -1,0 +1,8 @@
+expo.modules.vpnlocal
+drawable widget_background
+id widget_shield_icon
+id widget_stats_text
+id widget_status_text
+id widget_toggle_button
+layout vpn_widget
+xml vpn_widget_info

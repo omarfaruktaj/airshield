@@ -1,0 +1,9 @@
+{
+  "platforms": ["android", "ios"],
+  "ios": {
+    "modules": ["VpnLocalModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.vpnlocal.VpnLocalModule"]
+  }
+}

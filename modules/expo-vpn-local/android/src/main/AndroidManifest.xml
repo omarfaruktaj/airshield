@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android Manifest for the expo-vpn-local module.
+
+  Declares the VpnLocalService as a VpnService so the Android system
+  can manage its lifecycle and present the VPN permission dialog.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <!--
+          VPN Service declaration.
+          The intent-filter with android.net.VpnService is required for
+          Android to recognise this as a VPN service and to show the
+          system confirmation dialog when the app requests VPN permission.
+        -->
+        <service
+            android:name=".VpnLocalService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse"
+            android:permission="android.permission.BIND_VPN_SERVICE">
+            <intent-filter>
+                <action android:name="android.net.VpnService" />
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name=".VpnWidget"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/vpn_widget_info" />
+        </receiver>
+    </application>
+
+</manifest>

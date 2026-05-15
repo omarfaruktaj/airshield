@@ -1,0 +1,38 @@
+# AirShield Settings Flow
+# Tests: Navigate to settings → Toggle theme → Verify change
+
+appId: com.airshield.app
+---
+- launchApp
+
+# Navigate to Settings tab
+- tapOn: "Settings"
+
+# Verify settings screen is visible
+- assertVisible: "Theme"
+
+# Toggle theme from current to opposite
+# First, check current theme state
+- runFlow:
+    when:
+      visible: "Dark"
+    commands:
+      # Currently dark, switch to light
+      - tapOn: "Theme"
+      - tapOn: "Light"
+      - assertVisible: "Light"
+
+- runFlow:
+    when:
+      visible: "Light"
+    commands:
+      # Currently light, switch to dark
+      - tapOn: "Theme"
+      - tapOn: "Dark"
+      - assertVisible: "Dark"
+
+# Navigate back to dashboard
+- tapOn: "Dashboard"
+
+# Dashboard should reflect the theme change
+- assertVisible: "Start Protection"
